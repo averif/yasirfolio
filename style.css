@@ -137,8 +137,8 @@ footer{margin-top:45px;padding:25px 0 45px;border-top:1px solid var(--line)}
 }
 @keyframes dot-shine{
   0%,6.25%,100%{fill:#ff0000}
-  1.25%,5%{fill:#ff4014}
-  3.125%{fill:#ff9980}
+  1.25%,5%{fill:#ff5555}
+  3.125%{fill:#ffffff}
 }
 
 
