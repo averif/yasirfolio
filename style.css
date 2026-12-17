@@ -130,3 +130,15 @@ footer{margin-top:45px;padding:25px 0 45px;border-top:1px solid var(--line)}
   .contribution svg:last-child{display:none}
   .merged{font-size:11px;padding:2px 6px}
 }
+
+
+@media(prefers-reduced-motion:no-preference){
+  .monogram g circle{animation:dot-shine 4s ease-in-out infinite}
+}
+@keyframes dot-shine{
+  0%,6.25%,100%{fill:#ff0000}
+  1.25%,5%{fill:#ff4014}
+  3.125%{fill:#ff9980}
+}
+
+

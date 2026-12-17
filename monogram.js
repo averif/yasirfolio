@@ -3,7 +3,7 @@ export function animateMonogram(svg) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const dots = []
   const group = document.createElementNS(svg.namespaceURI, 'g')
-  group.setAttribute('fill', '#f11')
+  group.setAttribute('fill', '#ff0000')
   group.setAttribute('pointer-events', 'none')
 
   // Sample the original four-unit grid in the Y's own viewBox.
@@ -12,6 +12,8 @@ export function animateMonogram(svg) {
       if (!outline.isPointInFill(new DOMPoint(x, y))) continue
       const node = document.createElementNS(svg.namespaceURI, 'circle')
       node.setAttribute('r', '1.86')
+      // Stagger the light by resting position, independently of pointer physics.
+      node.style.animationDelay = (.1 + (x + y) * .0045) + 's'
       node.cx.baseVal.value = x
       node.cy.baseVal.value = y
       group.append(node)
@@ -50,7 +52,7 @@ export function animateMonogram(svg) {
       } else {
         dot.x += dot.vx * dt
         dot.y += dot.vy * dt
-        if (Math.abs(dot.vx) + Math.abs(dot.vy) > .005) moving = true
+        if (!pointer || Math.abs(dot.vx) + Math.abs(dot.vy) > .005) moving = true
       }
       dot.node.cx.baseVal.value = dot.x
       dot.node.cy.baseVal.value = dot.y

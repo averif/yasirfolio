@@ -42,13 +42,48 @@ theme.onclick=()=>{
   setTheme(theme.ariaPressed==='false')
   localStorage.theme=theme.ariaPressed==='true'?'dark':'light'
 }
-const links=document.querySelectorAll('nav a')
-function trackSection(){
-  const end=window.innerHeight+window.scrollY>=document.body.offsetHeight-2
-  const current=end||document.querySelector('#open-source').getBoundingClientRect().top<150?'#open-source':document.querySelector('#projects').getBoundingClientRect().top<150?'#projects':'#home'
-  for(const link of links)link.ariaCurrent=link.hash===current?'location':null
+const links = document.querySelectorAll('nav a')
+const routes = new Map(['home', 'about', 'projects', 'open-source', 'desk'].map(id => [
+  '/' + id, document.getElementById(id)
+]))
+
+function showSection(path, behavior = 'instant') {
+  if (path === '/' || path === '/home') {
+    window.scrollTo({top: 0, behavior})
+  } else {
+    routes.get(path)?.scrollIntoView({behavior})
+  }
 }
-window.addEventListener('scroll',trackSection,{passive:true})
+
+function restoreSection() {
+  const legacy = '/' + location.hash.slice(1)
+  if (routes.has(legacy)) {
+    history.replaceState(null, '', legacy + location.search)
+  }
+  showSection(location.pathname.replace(/\/$/, '') || '/')
+}
+
+history.scrollRestoration = 'manual'
+document.addEventListener('click', event => {
+  const link = event.target.closest('a')
+  if (!link || link.origin !== location.origin || !routes.has(link.pathname) ||
+      link.target || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  if (location.pathname !== link.pathname) history.pushState(null, '', link.pathname)
+  showSection(link.pathname, 'auto')
+})
+window.addEventListener('popstate', restoreSection)
+restoreSection()
+
+function trackSection() {
+  const end = window.innerHeight + window.scrollY >= document.body.offsetHeight - 2
+  let current = '/home'
+  if (routes.get('/projects').getBoundingClientRect().top < 150) current = '/projects'
+  if (end || routes.get('/open-source').getBoundingClientRect().top < 150) current = '/open-source'
+  for (const link of links) link.ariaCurrent = link.pathname === current ? 'location' : null
+}
+window.addEventListener('scroll', trackSection, {passive:true})
 trackSection()
 
 const clock=document.querySelector('.clock')
