@@ -1,0 +1,1 @@
+{"name":"yasir-portfolio","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@fontsource-variable/inter":"^5.3.2","@fontsource/caveat":"^5.3.1","@fontsource/instrument-serif":"^5.3.1","lucide":"^1.93.0","playwright-core":"^1.66.0","vite":"^7.3.8"}}
