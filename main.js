@@ -38,10 +38,39 @@ function setTheme(dark){
   theme.ariaPressed=String(dark)
 }
 setTheme(localStorage.theme==='dark')
-theme.onclick=()=>{
-  setTheme(theme.ariaPressed==='false')
-  localStorage.theme=theme.ariaPressed==='true'?'dark':'light'
+let darkMode = theme.ariaPressed === 'true'
+theme.onclick = () => {
+  darkMode = !darkMode
+  const dark = darkMode
+  const apply = () => setTheme(dark)
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    apply()
+  } else {
+    const {left, top, width, height} = theme.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)))
+    const style = document.documentElement.style
+    style.setProperty('--theme-origin', `${x}px ${y}px`)
+    style.setProperty('--theme-radius', `${radius}px`)
+    document.startViewTransition(apply)
+  }
+  localStorage.theme = dark ? 'dark' : 'light'
 }
+const ageYears = document.getElementById('age-years')
+// Measure the fraction between birthdays at midnight in Lucknow.
+const birthday = year => Date.parse(`${year}-03-09T00:00:00+05:30`)
+function updateAge() {
+  const now = Date.now()
+  let year = new Date(now).getUTCFullYear()
+  if (now < birthday(year)) year--
+  const start = birthday(year)
+  const fraction = (now - start) / (birthday(year + 1) - start)
+  ageYears.textContent = (year - 2004 + fraction).toFixed(9)
+}
+updateAge()
+setInterval(updateAge, 32)
+
 const links = document.querySelectorAll('nav a')
 const routes = new Map(['home', 'about', 'projects', 'open-source', 'desk'].map(id => [
   '/' + id, document.getElementById(id)

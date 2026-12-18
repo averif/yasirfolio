@@ -12,6 +12,11 @@
 <body id="home">
 <header>
   <nav><a href="/home">Home</a><a href="/projects">Projects</a><a href="/open-source">Open Source</a></nav>
+  <a class="cv-link" href="https://cv.yasirk.me/" aria-label="View CV">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 2v20M18 2v20M2 6h20M2 18h20"/>
+    </svg>
+  </a>
   <button id="theme" aria-label="Toggle dark mode"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
 </header>
 <main>
@@ -29,8 +34,10 @@
     </div>
   </div>
   <h1>Yasir Khan</h1>
-  <p class="intro">I build systems with typescript and golang. I like taking things apart to see how they work, then building my own versions.</p>
-  <p class="intro">self taught, and contributing to accord project and more organizations. outside work i love to play chess, solve puzzles and obviously eating </p>
+  <p class="age">Been here for <span id="age-years"></span> years</p>
+  <p class="intro">hi, i'm yasir, a software engineer. i write typescript and golang. i like building backend systems, infrastructure, and tools that solve real world problems.</p>
+  <p class="intro">i like infra, distributed systems, and understanding how to leverage the right tools to build reliable, high-performance systems. outside work, i enjoy playing chess, exploring good food, and reading blogs on topics that spark my curiosity.</p>
+  <p class="intro">i have two portfolios. if you prefer reading, click <a href="https://cv.yasirk.me/">here</a></p>
   <section id="projects">
     <div class="heading"><h2>projects</h2><button id="more" aria-expanded="false" aria-controls="cards"><span>View all</span><i data-lucide="arrow-right"></i></button></div>
     <div id="cards"></div>
