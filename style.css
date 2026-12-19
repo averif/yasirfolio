@@ -160,3 +160,27 @@ footer{margin-top:45px;padding:25px 0 45px;border-top:1px solid var(--line)}
   from{clip-path:circle(0px at var(--theme-origin))}
   to{clip-path:circle(var(--theme-radius) at var(--theme-origin))}
 }
+.archive .contribution span:first-of-type{overflow-wrap:anywhere}
+.archive .contribution small{text-wrap:pretty}
+.archive .contribution svg:last-child{margin-left:auto}
+.archive .merged + svg:last-child{margin-left:0}
+.archive [data-status=Open] .merged{background:#22a85518;color:#178044}
+.archive [data-status=Open] svg:first-child{color:#22a855}
+.archive [data-status=Closed] .merged{background:#ef414118;color:#bd3131}
+.archive [data-status=Closed] svg:first-child{color:#e74747}
+.dark .archive [data-status=Open] .merged{color:#68d99b}
+.dark .archive [data-status=Closed] .merged{color:#ff9191}
+
+#repositories{margin-top:25px;padding:0;border:0}
+#pr-summary{margin-top:6px;font-size:15px;font-variant-numeric:tabular-nums}
+#pulls{margin-top:24px}
+.project-entry{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 16px;border-top:1px solid var(--line);padding:24px 0}
+.project-entry :is(h2,h3){font-size:30px;overflow-wrap:anywhere}
+.project-entry p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.65}
+.repo-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:550;background:var(--bg)}
+.repo-link svg{width:16px;height:16px}
+.repo-link:is(:hover,:focus-visible){background:var(--ink);color:var(--bg)}
+@media(max-width:520px){
+  .project-entry{padding:20px 0}
+  .project-entry :is(h2,h3){font-size:27px}
+}

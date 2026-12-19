@@ -1,0 +1,174 @@
+{
+  "repos": [
+    {
+      "name": "yasirfolio",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false
+    },
+    {
+      "name": "me",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "wheelconvt",
+      "description": null,
+      "language": "C#",
+      "fork": false
+    },
+    {
+      "name": "flagship",
+      "description": "A feature flag service with a dashboard for managing flags and targeting rules, plus a typescript SDK for fast, local evaluation without network calls per check.",
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "rateguard",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "IdeaBird",
+      "description": "Turn anything you find online into content worth sharing.",
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "template-playground",
+      "description": "Web Playground for TemplateMark templates",
+      "language": "TypeScript",
+      "fork": true
+    },
+    {
+      "name": "MediAssist",
+      "description": "AI-Powered Healthcare Diagnosis and Clinical Decision Support System",
+      "language": "Jupyter Notebook",
+      "fork": false
+    },
+    {
+      "name": "Receptly",
+      "description": null,
+      "language": "HTML",
+      "fork": false
+    },
+    {
+      "name": "MindBox",
+      "description": "a simple productivity android app",
+      "language": null,
+      "fork": false
+    },
+    {
+      "name": "kjhwr",
+      "description": "A web app for a UK energy utility's day-ahead trading team.",
+      "language": "Python",
+      "fork": false
+    },
+    {
+      "name": "torus",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "yasirrkhn",
+      "description": null,
+      "language": null,
+      "fork": false
+    },
+    {
+      "name": "KeyMoan",
+      "description": "your keyboard but moans",
+      "language": "HTML",
+      "fork": false
+    },
+    {
+      "name": "yagit",
+      "description": "Git implementation from scratch in TypeScript",
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "FridgeChef",
+      "description": "a web app that find perfect recipes based on the ingredients in your fridge.",
+      "language": "JavaScript",
+      "fork": false
+    },
+    {
+      "name": "claude-code",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false
+    },
+    {
+      "name": "worldmonitor",
+      "description": "Real-time global intelligence dashboard — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
+      "language": null,
+      "fork": true
+    },
+    {
+      "name": "superset",
+      "description": "Apache Superset is a Data Visualization and Data Exploration Platform",
+      "language": null,
+      "fork": true
+    },
+    {
+      "name": "EduAid",
+      "description": "A tool that can auto-generate short quizzes on the basis of the content provided.",
+      "language": "JavaScript",
+      "fork": true
+    },
+    {
+      "name": "exo",
+      "description": "Run your own AI cluster at home with everyday devices 📱💻 🖥️⌚",
+      "language": null,
+      "fork": true
+    },
+    {
+      "name": "foodexplorer",
+      "description": "A task project for an internship ",
+      "language": "JavaScript",
+      "fork": false
+    },
+    {
+      "name": "Internship",
+      "description": "An assignment project built for the SpeakGenie",
+      "language": "JavaScript",
+      "fork": false
+    },
+    {
+      "name": "scribbly",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false
+    }
+  ],
+  "prs": [
+    {
+      "repo": "accordproject/template-playground",
+      "number": 1133,
+      "title": "feat(design-v2): compact step picker at mobile widths (#1132)",
+      "status": "Merged"
+    },
+    {
+      "repo": "accordproject/template-playground",
+      "number": 1104,
+      "title": "fix(design-v2): stop Logic step overlap and clipping at mobile widths",
+      "status": "Merged"
+    },
+    {
+      "repo": "accordproject/template-playground",
+      "number": 1095,
+      "title": "fix: remove duplicate worker configuration",
+      "status": "Closed"
+    },
+    {
+      "repo": "AOSSIE-Org/EduAid",
+      "number": 386,
+      "title": "add mock API mode to simplify local development",
+      "status": "Open"
+    }
+  ]
+}
